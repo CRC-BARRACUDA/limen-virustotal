@@ -1,0 +1,137 @@
+# English strings for the module's own screen.
+#
+# The default language: anything missing from another catalog falls back here,
+# and anything missing here renders as its own key — visible enough to notice.
+#
+# `[module]` is different: the *host* reads it for the card and the tab, and
+# English falls back to limen.toml — which is why it is in uk.toml and not here.
+
+[ui]
+title = "VirusTotal"
+subtitle = "What VirusTotal knows about a file hash, a URL, a domain or an IP address. What you ask about is sent to VirusTotal; a URL can carry somebody's address or a token in it. A file is looked up by its hash and is not sent unless you ask for that."
+source = "What to check"
+indicator = "Hash, URL, domain or IP address"
+indicator_hint = "a file's MD5, SHA-1 or SHA-256; https://…; example.org; 203.0.113.7"
+file = "File"
+file_hint = "Look up asks about the file's hash and sends nothing. Upload and scan sends the file itself."
+browse = "Browse…"
+lookup = "Look up"
+open = "Open on VirusTotal"
+nothing = "Give a hash, a URL, a domain or an IP address, or choose a file, first."
+
+# The API key.
+# What can be checked — the choices of the first dropdown.
+[source]
+indicator = "Hash, URL, domain or IP address"
+file = "File"
+
+[key]
+label = "API key"
+hint = "from your VirusTotal account; kept in Limen's vault"
+save = "Save"
+change = "Change API token"
+nothing_typed = "Type the API key into the field first."
+forget = "Forget the key"
+forget_title = "Forget the API key?"
+forget_subject = "The VirusTotal API key will be removed from Limen's vault."
+not_a_key = "That is not an API key: a key is letters and digits, 32 or more of them."
+not_kept = "The key could not be kept:"
+kept = "The key is kept in Limen's vault, and VirusTotal accepts it."
+kept_unverified = "The key is kept in Limen's vault. Whether VirusTotal accepts it could not be checked."
+forgotten = "The key was removed from Limen's vault."
+none_to_forget = "There was no key to remove."
+accepted = "The API key is valid."
+accepted_with = "The API key is valid — {used} of {allowed} questions used today."
+
+# Before the form: what stands between the user and it.
+[gate]
+unchecked = "The API key has not been checked yet."
+check = "Check again"
+locked = "Limen's vault is locked."
+locked_hint = "The API key is kept in the vault. Unlock it to use VirusTotal."
+unlock = "Unlock"
+no_vault = "Limen has no vault yet."
+no_vault_hint = "The API key is kept in Limen's vault, so one is needed first. Create it — you choose its master password — and the key can be saved."
+create_vault = "Create the vault"
+missing = "No API key is kept yet. Enter your VirusTotal API key — a free account has one. It is kept in Limen's vault."
+refused = "VirusTotal refuses this API key."
+refused_hint = "It may have been mistyped, or revoked. Enter the right one."
+unverified = "The API key could not be checked: VirusTotal did not answer."
+
+# What an indicator was taken for.
+[kind]
+file = "File, by its hash"
+url = "URL"
+domain = "Domain"
+ip = "IP address"
+
+# What the engines' votes come to.
+[verdict]
+malicious = "Flagged as malicious by {malicious} of {n} engines ({suspicious} more call it suspicious)."
+suspicious = "Flagged as suspicious by {suspicious} of {n} engines; none call it malicious."
+not_flagged = "None of the {n} engines that looked at it flagged it."
+not_flagged_hint = "That is what the engines said, not a finding that it is safe: something new, or made for one target, is flagged by nobody at first."
+not_analysed = "VirusTotal has it, and no engine has given an opinion yet."
+
+[result]
+not_an_indicator = "That is not a file hash (MD5, SHA-1 or SHA-256), a URL, a domain or an IP address."
+not_known = "VirusTotal has never seen this."
+not_known_hint = "That is not the same as clean: it only means nobody has submitted it. For a file made for one target, that is what would be expected."
+quota = "The API key's allowance is used up for now. A free key allows 4 questions a minute and 500 a day."
+failed = "VirusTotal could not be asked."
+nothing_given = "Asked about nothing: no hash, URL, domain or IP address came with the question."
+votes = "Malicious {malicious} · suspicious {suspicious} · harmless {harmless} · undetected {undetected} · no answer {other}"
+fact = "What"
+value = "Value"
+detections = "Engines that flagged it ({n})"
+engine = "Engine"
+category = "As"
+name = "Called"
+
+[category]
+malicious = "malicious"
+suspicious = "suspicious"
+
+# What is known about it. Which of these there are depends on the kind.
+[fact]
+name = "Name"
+type = "Type"
+size = "Size"
+threat = "Threat label"
+sha256 = "SHA-256"
+sha1 = "SHA-1"
+md5 = "MD5"
+first_seen = "First submitted"
+last_seen = "Last submitted"
+seen_times = "Times submitted"
+title = "Page title"
+final_url = "Leads to"
+registrar = "Registrar"
+created = "Registered"
+country = "Country"
+owner = "Network owner"
+asn = "Autonomous system"
+network = "Network"
+categories = "Filed under"
+tags = "Tags"
+reputation = "Community score"
+analysed = "Last analysed"
+
+# Sending a file for analysis — the one action that sends more than a question.
+[upload]
+offer = "Upload and scan sends the file itself to VirusTotal, for its engines to analyse."
+button = "Upload and scan"
+confirm_title = "Send the file to VirusTotal?"
+confirm_subject = "The file chosen will be uploaded to VirusTotal and kept there. Its partners and paying customers can download what is uploaded. Do not send anything confidential or anything with personal data in it."
+confirm_yes = "Upload"
+confirm_no = "Do not upload"
+analysing = "Uploaded. VirusTotal's engines are analysing it — {seconds} s so far."
+analysing_hint = "This usually takes a minute or two, and the result appears here by itself. The screen asks every 20 seconds, which is what a free key allows."
+sent = "Uploaded, and still being analysed."
+sent_hint = "It is taking longer than usual, so the screen has stopped asking. Check again in a while to read the result."
+check_again = "Check again"
+no_file = "Choose the file to upload first."
+
+# Passing notices, said in the corner.
+[notice]
+opened = "Its page on VirusTotal was opened in the browser."

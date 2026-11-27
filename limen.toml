@@ -1,0 +1,31 @@
+[module]
+name = "virustotal"
+display_name = "VirusTotal"
+description = "Asks VirusTotal what it knows about a file hash, a URL, a domain or an IP address — with your own API key, or by opening its page in the browser. A file is looked up by its hash, and uploaded only if you ask for that."
+version = "0.1.0"
+language = "native"
+entry = "virustotal"
+abi = "native"
+authors = ["Limen"]
+repo = "CRC-BARRACUDA/limen-virustotal"
+tags = ["limen", "barracuda", "security", "osint", "reputation", "virustotal", "network"]
+
+[provides]
+# The reputation question other modules ask — eml-analyzer's "Check OSINT".
+capabilities = ["osint.reputation"]
+
+[permissions]
+# VirusTotal's API, and nothing else. What is sent is the indicator being asked
+# about — a hash, a URL, a domain or an IP address — and your API key. A file
+# is looked up by its hash and stays here, unless you choose to upload it.
+network = ["www.virustotal.com"]
+# The API key is kept in Limen's vault, in this module's own compartment, and
+# nowhere else.
+secrets = true
+# The request is made with the system's curl, as Limen's own are.
+subprocess = true
+
+# A file picked on the module's own screen: read to work out its hash, which
+# is what is asked about. It is sent to VirusTotal only when "Upload for
+# analysis" is pressed and confirmed — never as part of a lookup.
+filesystem = ["<user-selected>"]

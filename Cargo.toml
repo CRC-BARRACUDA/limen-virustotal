@@ -1,0 +1,23 @@
+# Standalone package (it lives inside the Limen repo tree but is its own module).
+[workspace]
+
+[package]
+name = "virustotal"
+version = "0.1.0"
+edition = "2021"
+description = "Asks VirusTotal what it knows about a file hash, a URL, a domain or an IP address — with your own API key, or by opening its page in the browser."
+repository = "https://github.com/CRC-BARRACUDA/limen-virustotal"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "virustotal"
+crate-type = ["cdylib"]
+
+[dependencies]
+limen-sdk-rust = { git = "https://github.com/CRC-BARRACUDA/Limen.git" }
+# `NoConsole`: so that running curl from the windowed app flashes no console.
+limen-proto = { git = "https://github.com/CRC-BARRACUDA/Limen.git" }
+base64 = "0.22"
+serde_json = "1"
+# A file is asked about by its SHA-256, worked out here.
+sha2 = "0.10"
